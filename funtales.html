@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunTales Hub - 趣味故事中心</title>
+    <style>
+        /* CSS: 响应式、视觉吸引设计，灵感自TikTok/Instagram */
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; transition: all 0.3s; }
+        body.dark { background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: #ecf0f1; }
+        header { text-align: center; padding: 20px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        h1 { font-size: 2.5em; margin: 0; animation: rainbow 2s infinite; }
+        @keyframes rainbow { 0% { color: red; } 16% { color: orange; } 33% { color: yellow; } 50% { color: green; } 66% { color: blue; } 83% { color: indigo; } 100% { color: violet; } }
+        nav { display: flex; justify-content: center; gap: 20px; padding: 10px; }
+        nav button { padding: 10px 20px; border: none; border-radius: 20px; background: #ff6b6b; color: white; cursor: pointer; transition: transform 0.2s; }
+        nav button:hover { transform: scale(1.1); }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .story-card { background: rgba(255,255,255,0.9); border-radius: 15px; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; }
+        body.dark .story-card { background: rgba(0,0,0,0.3); }
+        .story-card:hover { transform: translateY(-10px); }
+        .story-title { font-size: 1.5em; font-weight: bold; }
+        .story-text { font-style: italic; }
+        .choices { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .choice-btn { padding: 5px 10px; border: none; border-radius: 10px; background: #4ecdc4; color: white; cursor: pointer; }
+        .choice-btn:hover { background: #45b7aa; }
+        .comments { margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px; }
+        .comment { background: #f9f9f9; margin: 5px 0; padding: 5px; border-radius: 5px; }
+        body.dark .comment { background: #34495e; }
+        footer { text-align: center; padding: 20px; background: rgba(0,0,0,0.1); }
+        #mode-toggle { position: fixed; top: 20px; right: 20px; padding: 10px; background: #333; color: white; border: none; border-radius: 50%; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <button id="mode-toggle">🌙</button>
+    <header>
+        <h1>FunTales Hub</h1>
+        <p>探索无限趣味故事！点击卡片开始冒险~</p>
+    </header>
+    <nav>
+        <button onclick="loadStories()">刷新故事</button>
+        <button onclick="shareStory()">分享你的故事</button>
+    </nav>
+    <div class="container" id="story-container">
+        <!-- JS会动态填充 -->
+    </div>
+    <footer>
+        <p>&copy; 2025 FunTales Hub | 灵感来自YouTube & TikTok的无限乐趣</p>
+    </footer>
+
+    <script>
+        // JS: 互动逻辑，模拟个性化推荐
+        const stories = [
+            { title: "猫咪的太空冒险", text: "一只猫咪误入火箭，面对外星人，它会...", choices: ["卖萌逃跑", "挑战Boss"], outcomes: ["猫咪成了星际偶像！😂", "意外发明了猫粮黑洞！🤯"] },
+            { title: "魔法冰淇淋大战", text: "你吃到会唱歌的冰淇淋，结果...", choices: ["跳舞派对", "安静吃完"], outcomes: ["整个城市变KTV！🎉", "冰淇淋偷偷报复你长胖！🍦"] },
+            { title: "手机里的小精灵", text: "你的手机突然活了，它说：'带我去冒险吧！'", choices: ["环球旅行", "宅家刷剧"], outcomes: ["精灵带你飞天遁地！✨", "它变成遥控器，帮你偷零食！😏"] }
+        ];
+
+        function loadStories() {
+            const container = document.getElementById('story-container');
+            container.innerHTML = '';
+            stories.forEach((story, index) => {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                card.innerHTML = `
+                    <div class="story-title">${story.title}</div>
+                    <div class="story-text">${story.text}</div>
+                    <div class="choices">
+                        ${story.choices.map((choice, i) => `<button class="choice-btn" onclick="showOutcome(${index}, ${i})">${choice}</button>`).join('')}
+                    </div>
+                    <div class="comments">
+                        <div class="comment">用户A: 太搞笑了！👍</div>
+                        <div class="comment">用户B: 我选了第一个，结局超意外！</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showOutcome(storyIndex, choiceIndex) {
+            const outcome = stories[storyIndex].outcomes[choiceIndex];
+            alert(`结局：${outcome} 继续冒险？刷新试试下一个故事！`);
+        }
+
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({ title: 'FunTales Hub', text: '来玩这个超趣味故事网站！', url: window.location.href });
+            } else {
+                alert('分享：复制链接给朋友，一起笑翻天！');
+            }
+        }
+
+        // 暗黑模式切换
+        document.getElementById('mode-toggle').onclick = () => {
+            document.body.classList.toggle('dark');
+        };
+
+        // 初始化加载
+        loadStories();
+    </script>
+</body>
+</html>
